@@ -30,6 +30,7 @@
             overflow: hidden;
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: filter 0.4s ease;
         }
         .header-bg {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
@@ -211,9 +212,211 @@
             font-size: 12.5px;
             color: #94a3b8;
         }
+
+        /* =========================================================
+           SLIDER CAPTCHA SECURITY OVERLAY STYLES
+           ========================================================= */
+        body.captcha-locked {
+            overflow: hidden;
+        }
+        body.captcha-locked .card {
+            filter: blur(10px);
+            pointer-events: none;
+            user-select: none;
+        }
+        #captcha-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            padding: 20px;
+            opacity: 1;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+        #captcha-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .captcha-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 20px;
+            padding: 26px 22px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .captcha-modal.shake {
+            animation: captchaShake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes captchaShake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+        .captcha-icon {
+            width: 48px;
+            height: 48px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 12px;
+            border: 1px solid #bfdbfe;
+        }
+        .captcha-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        .captcha-subtitle {
+            font-size: 13.5px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        .slider-track {
+            position: relative;
+            width: 100%;
+            height: 52px;
+            background: #f1f5f9;
+            border-radius: 14px;
+            border: 2px solid #cbd5e1;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none; /* Prevents mobile scrolling while sliding */
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+        .slider-track.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+        .slider-track.success {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+        .slider-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            background: rgba(37, 99, 235, 0.14);
+            pointer-events: none;
+        }
+        .slider-track.error .slider-fill {
+            background: rgba(239, 68, 68, 0.16);
+        }
+        .slider-track.success .slider-fill {
+            background: rgba(16, 185, 129, 0.2);
+        }
+        /* Random Target Drop-Zone */
+        .slider-target {
+            position: absolute;
+            top: 3px;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: 2px dashed #2563eb;
+            background: rgba(37, 99, 235, 0.08);
+            pointer-events: none;
+            box-sizing: border-box;
+            transition: border-color 0.25s, background-color 0.25s;
+        }
+        .slider-track.success .slider-target {
+            border: 2px solid #10b981;
+            background: rgba(16, 185, 129, 0.15);
+        }
+        .slider-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #64748b;
+            pointer-events: none;
+            padding-left: 24px;
+        }
+        /* Draggable Handle */
+        .slider-handle {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: grab;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+            z-index: 2;
+        }
+        .slider-handle:active {
+            cursor: grabbing;
+        }
+        .slider-track.error .slider-handle {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+        }
+        .slider-track.success .slider-handle {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+        .captcha-status {
+            margin-top: 12px;
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+        }
+        .captcha-status.error {
+            color: #dc2626;
+        }
+        .captcha-status.success {
+            color: #059669;
+        }
     </style>
 </head>
 <body>
+
+    <!-- =========================================================
+         SECURITY CAPTCHA OVERLAY (BLOCKS CONTENT UNTIL VERIFIED)
+         ========================================================= -->
+    <div id="captcha-overlay" role="dialog" aria-modal="true" aria-labelledby="captcha-heading">
+        <div class="captcha-modal" id="captcha-modal">
+            <div class="captcha-icon">🛡️</div>
+            <h2 class="captcha-title" id="captcha-heading">নিরাপত্তা যাচাইকরণ</h2>
+            <p class="captcha-subtitle">নিচের বাটনটি টেনে নীল বক্সের ভেতরে এনে ছেড়ে দিন</p>
+
+            <div class="slider-track" id="slider-track">
+                <div class="slider-fill" id="slider-fill"></div>
+                <div class="slider-target" id="slider-target"></div>
+                <div class="slider-text" id="slider-text">চিহ্নিত ঘরে টেনে আনুন →</div>
+                <div class="slider-handle" id="slider-handle">➔</div>
+            </div>
+
+            <div class="captcha-status" id="captcha-status"></div>
+        </div>
+    </div>
 
     <div class="card">
         <div class="header-bg">
@@ -276,5 +479,91 @@
         </div>
     </div>
 
-</body>
-</html>
+    <script>
+        (function () {
+            "use strict";
+
+            const STORAGE_KEY = "hossain_electric_human_verified";
+            const TOLERANCE_PX = 5;       // ±5px alignment margin
+            const MIN_DURATION_MS = 300;  // Minimum realistic human drag time
+
+            const overlay = document.getElementById("captcha-overlay");
+            const modal = document.getElementById("captcha-modal");
+            const track = document.getElementById("slider-track");
+            const fill = document.getElementById("slider-fill");
+            const target = document.getElementById("slider-target");
+            const handle = document.getElementById("slider-handle");
+            const statusText = document.getElementById("captcha-status");
+            const sliderText = document.getElementById("slider-text");
+
+            // 1. Check Session Persistence (per tab)
+            if (sessionStorage.getItem(STORAGE_KEY) === "true") {
+                overlay.remove();
+                return;
+            }
+
+            // Lock and blur background page
+            document.body.classList.add("captcha-locked");
+
+            let isDragging = false;
+            let isTouchInput = false;
+            let startX = 0;
+            let currentLeft = 3;
+            let targetLeft = 0;
+            let maxSlideLeft = 0;
+            let dragStartTime = 0;
+            let telemetry = []; // Stores { x, y, t } points
+
+            // 2. Generate Random Target Zone (65% to 90% of track width)
+            function setRandomTarget() {
+                const trackWidth = track.clientWidth;
+                const handleWidth = handle.offsetWidth;
+                const padding = 3;
+
+                maxSlideLeft = trackWidth - handleWidth - padding;
+
+                // Random percentage between 0.65 and 0.90
+                const randomRatio = 0.65 + Math.random() * 0.25;
+                let calculatedTarget = Math.round(trackWidth * randomRatio - handleWidth / 2);
+
+                // Clamp so target stays cleanly inside the track bounds
+                targetLeft = Math.max(Math.round(trackWidth * 0.60), Math.min(calculatedTarget, maxSlideLeft));
+                target.style.left = targetLeft + "px";
+            }
+
+            // Helper to extract clientX / clientY across Mouse & Touch events
+            function getPointerCoords(e) {
+                if (e.touches && e.touches.length > 0) {
+                    return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }
+                if (e.changedTouches && e.changedTouches.length > 0) {
+                    return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+                }
+                return { x: e.clientX, y: e.clientY };
+            }
+
+            // 3. Start Dragging
+            function onDragStart(e) {
+                if (track.classList.contains("success")) return;
+
+                isTouchInput = e.type === "touchstart";
+                isDragging = true;
+                dragStartTime = performance.now();
+                telemetry = [];
+
+                const coords = getPointerCoords(e);
+                startX = coords.x - currentLeft;
+
+                // Reset visual error states on new attempt
+                track.classList.remove("error");
+                modal.classList.remove("shake");
+                statusText.textContent = "";
+                statusText.className = "captcha-status";
+                handle.style.transition = "none";
+                fill.style.transition = "none";
+
+                telemetry.push({ x: coords.x, y: coords.y, t: dragStartTime });
+            }
+
+            // 4. During Dragging
+            function onDra
