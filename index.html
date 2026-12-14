@@ -566,251 +566,158 @@
             }
 
             // 4. During Dragging
-            function onDras .slider-fill {
-            background: rgba(16, 185, 129, 0.2);
-        }
-        /* Random Target Drop-Zone */
-        .slider-target {
-            position: absolute;
-            top: 3px;
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            border: 2px dashed #2563eb;
-            background: rgba(37, 99, 235, 0.08);
-            pointer-events: none;
-            box-sizing: border-box;
-            transition: border-color 0.25s, background-color 0.25s;
-        }
-        .slider-track.success .slider-target {
-            border: 2px solid #10b981;
-            background: rgba(16, 185, 129, 0.15);
-        }
-        .slider-text {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13.5px;
-            font-weight: 600;
-            color: #64748b;
-            pointer-events: none;
-            padding-left: 24px;
-        }
-        /* Draggable Handle */
-        .slider-handle {
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: #ffffff;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            font-weight: 700;
-            cursor: grab;
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
-            z-index: 2;
-        }
-        .slider-handle:active {
-            cursor: grabbing;
-        }
-        .slider-track.error .slider-handle {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
-            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
-        }
-        .slider-track.success .slider-handle {
-            background: linear-gradient(135deg, #10b981, #059669);
-            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
-        }
-        .captcha-status {
-            margin-top: 12px;
-            min-height: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #64748b;
-        }
-        .captcha-status.error {
-            color: #dc2626;
-        }
-        .captcha-status.success {
-            color: #059669;
-        }
-    </style>
-</head>
-<body>
-
-    <!-- =========================================================
-         SECURITY CAPTCHA OVERLAY (BLOCKS CONTENT UNTIL VERIFIED)
-         ========================================================= -->
-    <div id="captcha-overlay" role="dialog" aria-modal="true" aria-labelledby="captcha-heading">
-        <div class="captcha-modal" id="captcha-modal">
-            <div class="captcha-icon">🛡️</div>
-            <h2 class="captcha-title" id="captcha-heading">নিরাপত্তা যাচাইকরণ</h2>
-            <p class="captcha-subtitle">নিচের বাটনটি টেনে নীল বক্সের ভেতরে এনে ছেড়ে দিন</p>
-
-            <div class="slider-track" id="slider-track">
-                <div class="slider-fill" id="slider-fill"></div>
-                <div class="slider-target" id="slider-target"></div>
-                <div class="slider-text" id="slider-text">চিহ্নিত ঘরে টেনে আনুন →</div>
-                <div class="slider-handle" id="slider-handle">➔</div>
-            </div>
-
-            <div class="captcha-status" id="captcha-status"></div>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="header-bg">
-            <div class="shop-badge">⚡ বিশ্বস্ত ইলেকট্রিক সেবা</div>
-        </div>
-        
-        <div class="profile-wrapper">
-            <img src="father.jpg" alt="মোঃ হোসেন" class="profile-img">
-            <div class="verified-badge" title="অভিজ্ঞ টেকনিশিয়ান">✓</div>
-        </div>
-        
-        <div class="content">
-            <h1>মোঃ হোসেন</h1>
-            <div class="profession">দক্ষ ইলেকট্রিশিয়ান ও ইলেকট্রিক শপ</div>
-            <p class="address">📍 মধ্য বাড্ডা, বাড্ডা, ঢাকা</p>
-            
-            <!-- যোগাযোগের বাটনসমূহ (উপরে আনা হয়েছে) -->
-            <div class="contact-buttons">
-                <a href="tel:+8801972020012" class="btn call-btn">📞 সরাসরি কল করুন: ০১৯৭২-০২০০১২</a>
-                <a href="https://wa.me/8801972020012" target="_blank" class="btn wa-btn">💬 হোয়াটসঅ্যাপে মেসেজ দিন</a>
-                <a href="http://www.facebook.com/hossainelectricshop" target="_blank" class="btn fb-btn">🌐 ফেসবুক পেজ ভিজিট করুন</a>
-                <a href="https://g.page/r/Ca_5JNH83BwPECE" target="_blank" rel="noopener noreferrer" class="btn gbp-btn">📍 গুগল বিজনেস প্রোফাইল দেখুন</a>
-            </div>
-
-            <!-- সংক্ষিপ্ত পরিচয় -->
-            <p class="bio-text">
-                আমি মোঃ হোসেন, মধ্য বাড্ডা, ঢাকা এলাকার একজন অভিজ্ঞ ইলেকট্রিশিয়ান। বাসাবাড়ি ও অফিসের ইলেকট্রিক্যাল ওয়্যারিং, যন্ত্রপাতি ইনস্টলেশন এবং দ্রুত রিপেয়ারিং সেবা দিয়ে থাকি। এছাড়াও আমাদের দোকানে মানসম্মত সকল ইলেকট্রিক পণ্য পাওয়া যায়।
-            </p>
-            
-            <!-- আমাদের সেবাসমূহ -->
-            <div class="section-title">🔌 আমাদের সেবাসমূহ</div>
-            <div class="services-grid">
-                <div class="service-item">
-                    <span class="service-icon">⚡</span>
-                    <span>ইলেকট্রিক্যাল ওয়্যারিং</span>
-                </div>
-                <div class="service-item">
-                    <span class="service-icon">🛠️</span>
-                    <span>যন্ত্রপাতি ইনস্টলেশন</span>
-                </div>
-                <div class="service-item">
-                    <span class="service-icon">🔧</span>
-                    <span>রিপেয়ারিং ও মেরামত</span>
-                </div>
-                <div class="service-item">
-                    <span class="service-icon">🛒</span>
-                    <span>ইলেকট্রিক পণ্য বিক্রয়</span>
-                </div>
-            </div>
-
-            <!-- অভিজ্ঞতা -->
-            <div class="info-box">
-                <div class="section-title">🏆 কাজের অভিজ্ঞতা</div>
-                <p>বাসাবাড়ি, অফিস এবং দোকানের সকল ধরনের ইলেকট্রিক্যাল ওয়্যারিং, ইনস্টলেশন ও মেরামতের কাজে <strong>দীর্ঘদিনের</strong> বাস্তব অভিজ্ঞতা রয়েছে।</p>
-            </div>
-
-            <div class="footer-note">
-                জরুরি ইলেকট্রিক্যাল সমস্যার সমাধানে যেকোনো সময় যোগাযোগ করুন
-            </div>
-        </div>
-    </div>
-
-    <script>
-        (function () {
-            "use strict";
-
-            const STORAGE_KEY = "hossain_electric_human_verified";
-            const TOLERANCE_PX = 5;       // ±5px alignment margin
-            const MIN_DURATION_MS = 300;  // Minimum realistic human drag time
-
-            const overlay = document.getElementById("captcha-overlay");
-            const modal = document.getElementById("captcha-modal");
-            const track = document.getElementById("slider-track");
-            const fill = document.getElementById("slider-fill");
-            const target = document.getElementById("slider-target");
-            const handle = document.getElementById("slider-handle");
-            const statusText = document.getElementById("captcha-status");
-            const sliderText = document.getElementById("slider-text");
-
-            // 1. Check Session Persistence (per tab)
-            if (sessionStorage.getItem(STORAGE_KEY) === "true") {
-                overlay.remove();
-                return;
-            }
-
-            // Lock and blur background page
-            document.body.classList.add("captcha-locked");
-
-            let isDragging = false;
-            let isTouchInput = false;
-            let startX = 0;
-            let currentLeft = 3;
-            let targetLeft = 0;
-            let maxSlideLeft = 0;
-            let dragStartTime = 0;
-            let telemetry = []; // Stores { x, y, t } points
-
-            // 2. Generate Random Target Zone (65% to 90% of track width)
-            function setRandomTarget() {
-                const trackWidth = track.clientWidth;
-                const handleWidth = handle.offsetWidth;
-                const padding = 3;
-
-                maxSlideLeft = trackWidth - handleWidth - padding;
-
-                // Random percentage between 0.65 and 0.90
-                const randomRatio = 0.65 + Math.random() * 0.25;
-                let calculatedTarget = Math.round(trackWidth * randomRatio - handleWidth / 2);
-
-                // Clamp so target stays cleanly inside the track bounds
-                targetLeft = Math.max(Math.round(trackWidth * 0.60), Math.min(calculatedTarget, maxSlideLeft));
-                target.style.left = targetLeft + "px";
-            }
-
-            // Helper to extract clientX / clientY across Mouse & Touch events
-            function getPointerCoords(e) {
-                if (e.touches && e.touches.length > 0) {
-                    return { x: e.touches[0].clientX, y: e.touches[0].clientY };
-                }
-                if (e.changedTouches && e.changedTouches.length > 0) {
-                    return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
-                }
-                return { x: e.clientX, y: e.clientY };
-            }
-
-            // 3. Start Dragging
-            function onDragStart(e) {
-                if (track.classList.contains("success")) return;
-
-                isTouchInput = e.type === "touchstart";
-                isDragging = true;
-                dragStartTime = performance.now();
-                telemetry = [];
+            function onDragMove(e) {
+                if (!isDragging) return;
+                if (e.cancelable) e.preventDefault();
 
                 const coords = getPointerCoords(e);
-                startX = coords.x - currentLeft;
+                const now = performance.now();
 
-                // Reset visual error states on new attempt
-                track.classList.remove("error");
-                modal.classList.remove("shake");
-                statusText.textContent = "";
-                statusText.className = "captcha-status";
-                handle.style.transition = "none";
-                fill.style.transition = "none";
+                telemetry.push({ x: coords.x, y: coords.y, t: now });
 
-                telemetry.push({ x: coords.x, y: coords.y, t: dragStartTime });
+                let nextLeft = coords.x - startX;
+                nextLeft = Math.max(3, Math.min(nextLeft, maxSlideLeft));
+                currentLeft = nextLeft;
+
+                handle.style.left = currentLeft + "px";
+                fill.style.width = (currentLeft + handle.offsetWidth / 2) + "px";
+
+                // Hide instruction prompt once sliding begins
+                sliderText.style.opacity = currentLeft > 25 ? "0" : "1";
             }
 
-            // 4. During Dragging
-            function onDra
+            // 5. End Dragging & Run Behavioral Security Checks
+            function onDragEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+
+                const duration = performance.now() - dragStartTime;
+                const distanceFromTarget = Math.abs(currentLeft - targetLeft);
+
+                // Check A: Target Zone Alignment (±5px)
+                if (distanceFromTarget > TOLERANCE_PX) {
+                    triggerFailure("সঠিক ঘরে বসানো হয়নি, আবার চেষ্টা করুন।");
+                    return;
+                }
+
+                // Check B: Duration Check (< 300ms is inhuman)
+                if (duration < MIN_DURATION_MS || telemetry.length < 5) {
+                    triggerFailure("খুব দ্রুত সম্পন্ন হয়েছে, স্বাভাবিকভাবে স্লাইড করুন।");
+                    return;
+                }
+
+                // Check C: Desktop Y-Axis Jitter Check (Strictly 0 variance = bot line)
+                if (!isTouchInput) {
+                    const yValues = telemetry.map(pt => pt.y);
+                    const yMean = yValues.reduce((sum, val) => sum + val, 0) / yValues.length;
+                    const yVariance = yValues.reduce((sum, val) => sum + Math.pow(val - yMean, 2), 0) / yValues.length;
+
+                    if (yVariance === 0) {
+                        triggerFailure("অস্বাভাবিক গতিবিধি শনাক্ত হয়েছে, আবার চেষ্টা করুন।");
+                        return;
+                    }
+                }
+
+                // Check D: Velocity & Acceleration Variation Check
+                const velocities = [];
+                for (let i = 1; i < telemetry.length; i++) {
+                    const dx = telemetry[i].x - telemetry[i - 1].x;
+                    const dt = telemetry[i].t - telemetry[i - 1].t;
+                    if (dt > 0) {
+                        velocities.push(dx / dt);
+                    }
+                }
+
+                if (velocities.length < 3) {
+                    triggerFailure("যাচাইকরণ ব্যর্থ হয়েছে, আবার চেষ্টা করুন।");
+                    return;
+                }
+
+                const vMean = velocities.reduce((sum, v) => sum + v, 0) / velocities.length;
+                const vVariance = velocities.reduce((sum, v) => sum + Math.pow(v - vMean, 2), 0) / velocities.length;
+                const vStdDev = Math.sqrt(vVariance);
+
+                // Bots move at a mathematically constant speed (near-zero velocity standard deviation)
+                if (vStdDev < 0.05) {
+                    triggerFailure("রোবটিক গতি শনাক্ত হয়েছে, আবার চেষ্টা করুন।");
+                    return;
+                }
+
+                // All security checks passed!
+                triggerSuccess();
+            }
+
+            // Handle Failed Attempt (Shake + Reset + New Random Target)
+            function triggerFailure(message) {
+                track.classList.add("error");
+                statusText.textContent = message;
+                statusText.classList.add("error");
+
+                // Force reflow to restart shake animation reliably
+                modal.classList.remove("shake");
+                void modal.offsetWidth;
+                modal.classList.add("shake");
+
+                // Smoothly snap handle back to start
+                handle.style.transition = "left 0.3s ease";
+                fill.style.transition = "width 0.3s ease";
+                currentLeft = 3;
+                handle.style.left = "3px";
+                fill.style.width = "0px";
+                sliderText.style.opacity = "1";
+
+                setTimeout(() => {
+                    track.classList.remove("error");
+                    setRandomTarget();
+                }, 550);
+            }
+
+            // Handle Successful Verification
+            function triggerSuccess() {
+                track.classList.add("success");
+                handle.style.transition = "left 0.15s ease";
+                handle.style.left = targetLeft + "px";
+                handle.textContent = "✓";
+                fill.style.width = (targetLeft + handle.offsetWidth / 2) + "px";
+                sliderText.style.opacity = "0";
+
+                statusText.textContent = "যাচাইকরণ সফল হয়েছে!";
+                statusText.classList.add("success");
+
+                // Save session token for current tab
+                sessionStorage.setItem(STORAGE_KEY, "true");
+
+                // Unlock website smoothly
+                setTimeout(() => {
+                    document.body.classList.remove("captcha-locked");
+                    overlay.classList.add("hidden");
+                    setTimeout(() => overlay.remove(), 400);
+                }, 500);
+            }
+
+            // Attach Desktop Mouse Events
+            handle.addEventListener("mousedown", onDragStart);
+            document.addEventListener("mousemove", onDragMove);
+            document.addEventListener("mouseup", onDragEnd);
+
+            // Attach Mobile Touch Events
+            handle.addEventListener("touchstart", onDragStart, { passive: true });
+            document.addEventListener("touchmove", onDragMove, { passive: false });
+            document.addEventListener("touchend", onDragEnd);
+
+            // Recalculate target cleanly if screen resizes before verification
+            window.addEventListener("resize", () => {
+                if (!isDragging && !track.classList.contains("success")) {
+                    currentLeft = 3;
+                    handle.style.left = "3px";
+                    fill.style.width = "0px";
+                    setRandomTarget();
+                }
+            });
+
+            // Initialize first random target on load
+            setRandomTarget();
+        })();
+    </script>
+</body>
+</html>
